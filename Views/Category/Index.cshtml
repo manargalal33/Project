@@ -1,0 +1,52 @@
+﻿@model IEnumerable<Category>
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Categories Portal</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th scope="col">@Html.DisplayNameFor(c => c.CategoryId)</th>
+            <th scope="col">@Html.DisplayNameFor(c => c.Name)</th>
+            <th scope="col" colspan="3">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td scope="col">@item.CategoryId</td>
+                <td scope="col">@item.Name</td>
+                <td scope="col">
+                    <a asp-action="Details" asp-route-id="@item.CategoryId" class="btn btn-primary">View</a>
+                </td>
+                <td scope="col">
+                    <a asp-action="Edit" asp-route-id="@item.CategoryId" class="btn btn-secondary">Edit</a>
+                </td>
+                <td scope="col">
+                    <a asp-action="Delete" asp-route-id="@item.CategoryId" class="btn btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this category?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="5" class="text-start">
+                <a asp-action="Create" class="btn btn-success">Add Category</a>
+            </td>
+        </tr>
+    </tfoot>
+</table>
+@* 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mt-3">
+        @TempData["Error"]
+    </div>
+} *@

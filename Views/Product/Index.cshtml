@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Product>
+
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Products Portal</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th scope="col">@Html.DisplayNameFor(p => p.ProductId)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Title)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Category)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Price)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Quantity)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.Description)</th>
+            <th scope="col">@Html.DisplayNameFor(p => p.ImagePath)</th>
+            <th scope="col" colspan="3">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td scope="col">@item.ProductId</td>
+                <td scope="col">@item.Title</td>
+                <td scope="col">@item.Category?.Name</td>
+                <td scope="col">@item.Price.ToString("C")</td>
+                <td scope="col">@item.Quantity</td>
+                <td scope="col">@item.Description</td>
+                <td scope="col">
+                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                    {
+                        <img src="@Url.Content("~/" + item.ImagePath)" alt="@item.Title" width="80" />
+                    }
+                </td>
+                <td scope="col">
+                    <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-primary">View</a>
+                </td>
+                <td scope="col">
+                    <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-secondary">Edit</a>
+                </td>
+                <td scope="col">
+                    <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-danger"
+                       onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="10" class="text-start">
+                <a asp-action="Create" class="btn btn-success">Add Product</a>
+            </td>
+        </tr>
+    </tfoot>
+</table>

@@ -1,0 +1,33 @@
+﻿
+
+@model Product
+
+<div class="d-flex justify-content-center">
+    <h1 class="text-success">Product Details</h1>
+</div>
+
+<br />
+<hr />
+<br />
+
+<div class="card" style="width: 25rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Html.DisplayNameFor(p => p.Title): @Model.Title</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Html.DisplayNameFor(p => p.ProductId): @Model.ProductId</h6>
+        <p class="card-text">@Html.DisplayNameFor(p => p.Category): @Model.Category?.Name</p>
+        <p class="card-text">@Html.DisplayNameFor(p => p.Price): @Model.Price.ToString("C")</p>
+        <p class="card-text">@Html.DisplayNameFor(p => p.Quantity): @Model.Quantity</p>
+        <p class="card-text">@Html.DisplayNameFor(p => p.Description): @Model.Description</p>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <p class="card-text">
+                @Html.DisplayNameFor(p => p.ImagePath): 
+                <img src="@Url.Content(Model.ImagePath)" alt="@Model.Title" 
+                     class="img-fluid rounded mt-2" style="max-width:100%; height:auto;" />
+            </p>
+        }
+
+        <a asp-action="Index" class="btn btn-primary mt-3">Back</a>
+    </div>
+</div>
